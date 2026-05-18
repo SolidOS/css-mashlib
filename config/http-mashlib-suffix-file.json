@@ -107,6 +107,17 @@
               "@type": "StaticAssetEntry",
               "relativeUrl": "/mashlib.min.js.map",
               "filePath": "./node_modules/mashlib/dist/mashlib.min.js.map"
+            },
+            {
+              "@type": "StaticAssetEntry",
+              "relativeUrl": "/mashlib.js.map",
+              "filePath": "./node_modules/mashlib/dist/mashlib.js.map"
+            },
+            {
+              "comment": "Webpack runtime chunks (e.g. uvdsl SharedWorker). Folder mapping via trailing slash.",
+              "@type": "StaticAssetEntry",
+              "relativeUrl": "/mashlib-chunks/",
+              "filePath": "./node_modules/mashlib/dist/mashlib-chunks/"
             }
           ]
       },
@@ -115,10 +126,12 @@
         "@type": "WebAclAuthorization",
         "acl:accessTo": [
           "/mashlib.js",
+          "/mashlib.js.map",
           "/mashlib.min.js",
           "/mashlib.min.js.map",
           "/mash.css",
-          "/mash.css.map"
+          "/mash.css.map",
+          "/mashlib-chunks/"
         ],
         "acl:agentClass": ["foaf:Agent"],
         "acl:mode": ["acl:Read"]
