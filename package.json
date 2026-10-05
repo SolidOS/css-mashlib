@@ -32,7 +32,7 @@
   },
   "homepage": "https://github.com/solidos/css-mashlib#readme",
   "dependencies": {
-    "@solid/community-server": "^7.1.3",
-    "mashlib": "^1.11.1"
+    "@solid/community-server": "^7.2.0",
+    "mashlib": "^3.0.0"
   }
 }

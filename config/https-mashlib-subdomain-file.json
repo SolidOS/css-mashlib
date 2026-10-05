@@ -94,49 +94,26 @@
       ]
     },
     {
-      "comment": "Serve Mashlib static files.",
+      "comment": "Remove the Markdown to HTML converter from the default chained converter",
+      "@type": "Override",
+      "overrideInstance": { "@id": "urn:solid-server:default:ChainedConverter" },
+      "overrideSteps": [{
+        "@type": "OverrideListRemove",
+        "overrideParameter": { "@id": "ChainedConverter:_converters" },
+        "overrideTarget": { "@id": "urn:solid-server:default:MarkdownToHtmlConverter" }
+      }]
+    },
+    {
+      "comment": "Serve Mashlib static files from /dist/ folder.",
       "@id": "urn:solid-server:default:StaticAssetHandler",
       "@type": "StaticAssetHandler",
       "assets": [
         {
           "@type": "StaticAssetEntry",
-          "relativeUrl": "/mashlib.js",
-          "filePath": "./node_modules/mashlib/dist/mashlib.js"
-        },
-        {
-          "@type": "StaticAssetEntry",
-          "relativeUrl": "/mash.css",
-          "filePath": "./node_modules/mashlib/dist/mash.css"
-        },
-        {
-          "@type": "StaticAssetEntry",
-          "relativeUrl": "/mash.css.map",
-          "filePath": "./node_modules/mashlib/dist/mash.css.map"
-        },
-        {
-          "@type": "StaticAssetEntry",
-          "relativeUrl": "/mashlib.min.js",
-          "filePath": "./node_modules/mashlib/dist/mashlib.min.js"
-        },
-        {
-          "@type": "StaticAssetEntry",
-          "relativeUrl": "/mashlib.min.js.map",
-          "filePath": "./node_modules/mashlib/dist/mashlib.min.js.map"
+          "relativeUrl": "/",
+          "filePath": "./node_modules/mashlib/dist/"
         }
       ]
-    },
-    {
-      "comment": "Allow public read access to Mashlib static assets.",
-      "@type": "WebAclAuthorization",
-      "acl:accessTo": [
-        "/mashlib.js",
-        "/mashlib.min.js",
-        "/mashlib.min.js.map",
-        "/mash.css",
-        "/mash.css.map"
-      ],
-      "acl:agentClass": ["foaf:Agent"],
-      "acl:mode": ["acl:Read"]
     }
   ]
 }
